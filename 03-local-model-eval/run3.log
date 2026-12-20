@@ -1,0 +1,14 @@
+coder      java-slug      PASS    49.3s 
+coder      java-lru       PASS    47.7s 
+coder      java-median    PASS    52.3s 
+coder      java-counter   PASS    34.8s 
+coder      java-kv        PASS    48.9s 
+coder      rust-freq      PASS    57.2s 
+coder      rust-balanced  PASS    45.4s 
+coder      rust-stack     PASS    58.8s 
+coder      rust-duration  FAIL   248.8s failures: |     harness_t::t | test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+coder      rust-rle       PASS    66.1s 
+coder      js-lerp        PASS    53.9s 
+coder      js-bbox        PASS    68.2s 
+coder      js-rotY        PASS    99.1s 
+== coder: pass@1 12/13, after 1 repair 12/13 {'java': 5, 'rust': 4, 'js': 3} in 935s

@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="n4.sms" android:versionCode="2" android:versionName="2.0">
+  <uses-sdk android:minSdkVersion="29" android:targetSdkVersion="29"/>
+  <!-- least privilege: no READ_SMS, no READ_CONTACTS, no MMS/WAP, never the default SMS role -->
+  <uses-permission android:name="android.permission.SEND_SMS"/>
+  <uses-permission android:name="android.permission.RECEIVE_SMS"/>
+  <uses-permission android:name="android.permission.READ_PHONE_STATE"/>
+  <uses-permission android:name="android.permission.INTERNET"/>
+  <uses-permission android:name="android.permission.FOREGROUND_SERVICE"/>
+  <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED"/>
+  <!-- NOT debuggable: `run-as n4.sms` must not reach the owner PIN verifier, approvals or bodies -->
+  <application android:label="n4.sms" android:debuggable="false" android:allowBackup="false">
+    <!-- exported only to holders of DUMP (adb shell), so `am start-foreground-service` works and apps cannot start it --><service android:name=".SmsService" android:exported="true" android:permission="android.permission.DUMP"/>
+    <receiver android:name=".Receivers$Inbound" android:exported="true" android:permission="android.permission.BROADCAST_SMS">
+      <intent-filter android:priority="0">
+        <action android:name="android.provider.Telephony.SMS_RECEIVED"/>
+      </intent-filter>
+    </receiver>
+    <receiver android:name=".Receivers$Result" android:exported="false"/>
+    <receiver android:name=".Receivers$Boot" android:exported="true">
+      <intent-filter><action android:name="android.intent.action.BOOT_COMPLETED"/></intent-filter>
+    </receiver>
+  </application>
+</manifest>

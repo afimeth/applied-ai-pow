@@ -1,0 +1,89 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "new4.sms/1 inbound event (metadata only)",
+ "type": "object",
+ "required": [
+  "v",
+  "kind",
+  "event_id",
+  "seq",
+  "received_at",
+  "seen_at",
+  "sender_ref",
+  "sender_kind",
+  "segments",
+  "sensitive",
+  "body_on_device",
+  "provenance"
+ ],
+ "properties": {
+  "v": {
+   "const": "new4.sms/1"
+  },
+  "kind": {
+   "const": "inbound"
+  },
+  "event_id": {
+   "type": "string",
+   "pattern": "^[0-9a-f]{32}$"
+  },
+  "seq": {
+   "type": "integer",
+   "minimum": 1
+  },
+  "received_at": {
+   "type": [
+    "string",
+    "null"
+   ],
+   "pattern": "^\\d{4}-\\d\\d-\\d\\dT\\d\\d:\\d\\d:\\d\\d(\\.\\d+)?Z$"
+  },
+  "smsc_at": {
+   "type": [
+    "string",
+    "null"
+   ],
+   "pattern": "^\\d{4}-\\d\\d-\\d\\dT\\d\\d:\\d\\d:\\d\\d(\\.\\d+)?Z$"
+  },
+  "seen_at": {
+   "type": [
+    "string",
+    "null"
+   ],
+   "pattern": "^\\d{4}-\\d\\d-\\d\\dT\\d\\d:\\d\\d:\\d\\d(\\.\\d+)?Z$"
+  },
+  "sender_ref": {
+   "type": "string",
+   "pattern": "^hmac:[0-9a-f]{32}$"
+  },
+  "sender_kind": {
+   "enum": [
+    "mobile",
+    "alpha",
+    "shortcode"
+   ]
+  },
+  "segments": {
+   "type": "integer",
+   "minimum": 1
+  },
+  "sensitive": {
+   "type": "boolean"
+  },
+  "body_on_device": {
+   "const": true
+  },
+  "gap": {
+   "type": "boolean"
+  },
+  "provenance": {
+   "type": "object",
+   "required": [
+    "device",
+    "sub_id",
+    "app"
+   ]
+  }
+ },
+ "additionalProperties": false
+}

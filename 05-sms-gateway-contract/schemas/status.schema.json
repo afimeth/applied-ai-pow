@@ -1,0 +1,144 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "new4.sms/1 status",
+ "type": "object",
+ "required": [
+  "v",
+  "generated_at",
+  "reachable",
+  "app",
+  "sim",
+  "permissions",
+  "kill_switch",
+  "rate_budget",
+  "send_ready",
+  "receive_ready",
+  "reasons",
+  "owner"
+ ],
+ "properties": {
+  "v": {
+   "const": "new4.sms/1"
+  },
+  "generated_at": {
+   "type": [
+    "string",
+    "null"
+   ],
+   "pattern": "^\\d{4}-\\d\\d-\\d\\dT\\d\\d:\\d\\d:\\d\\d(\\.\\d+)?Z$"
+  },
+  "reachable": {
+   "type": "boolean"
+  },
+  "app": {
+   "type": "object",
+   "required": [
+    "installed",
+    "service_running"
+   ]
+  },
+  "sim": {
+   "type": "object",
+   "required": [
+    "present",
+    "state",
+    "registration",
+    "sms_over_ims"
+   ],
+   "properties": {
+    "registration": {
+     "enum": [
+      "in_service",
+      "out_of_service",
+      "emergency_only",
+      "searching",
+      "power_off",
+      null
+     ]
+    }
+   }
+  },
+  "permissions": {
+   "type": "object",
+   "required": [
+    "send_sms",
+    "receive_sms",
+    "read_phone_state"
+   ]
+  },
+  "receiver_enabled": {
+   "type": [
+    "boolean",
+    "null"
+   ]
+  },
+  "kill_switch": {
+   "type": "boolean"
+  },
+  "rate_budget": {
+   "type": "object",
+   "required": [
+    "hour_left",
+    "day_left"
+   ]
+  },
+  "send_ready": {
+   "type": "boolean"
+  },
+  "receive_ready": {
+   "type": "boolean"
+  },
+  "reasons": {
+   "type": "array",
+   "items": {
+    "enum": [
+     "unreachable",
+     "phone_auth",
+     "app_missing",
+     "app_disabled",
+     "service_down",
+     "no_sim",
+     "sim_not_registered",
+     "perm_send_sms",
+     "perm_receive_sms",
+     "receiver_disabled",
+     "kill_switch",
+     "rate_limited",
+     "owner_pin_unset",
+     "owner_locked",
+     "app_debuggable"
+    ]
+   }
+  },
+  "transport": {
+   "type": "object"
+  },
+  "owner": {
+   "type": "object",
+   "required": [
+    "pin_set"
+   ],
+   "properties": {
+    "pin_set": {
+     "type": [
+      "boolean",
+      "null"
+     ]
+    },
+    "locked_until_epoch": {
+     "type": [
+      "number",
+      "null"
+     ]
+    },
+    "failures": {
+     "type": [
+      "integer",
+      "null"
+     ]
+    }
+   }
+  }
+ },
+ "additionalProperties": false
+}

@@ -1,0 +1,9 @@
+{
+ "content": [
+  {
+   "type": "text",
+   "text": "{\"ok\":true,\"data\":{\"stdout\":\" 11:49:03 up 1 day, 19:10,  3 users,  load average: 0.92, 1.55, 1.83\\n\",\"stderr\":\"\",\"exit_code\":0,\"signal\":null,\"timed_out\":false,\"output_limited\":false,\"started_at\":\"2026-12-18T08:49:03.759Z\",\"finished_at\":\"2026-12-18T08:49:03.786Z\"},\"receipt\":{\"seq\":7824,\"at\":\"2026-12-18T08:49:03.786Z\",\"node_id\":\"workstation\",\"boot_id\":\"69c96757-4117-40f0-ba7c-b1fb1d0f0172\",\"phase\":\"result\",\"operation\":\"new4_shell_exec\",\"operation_id\":\"bench-eff-mxsqx9x7fa228b-W2-0\",\"fingerprint\":\"a38f7725ad3cc28d3c88d1fe970a2d661084e4c551222063c1cf30dd9a1d97a7\",\"ok\":true,\"started_at\":\"2026-12-18T08:49:03.759Z\",\"finished_at\":\"2026-12-18T08:49:03.786Z\",\"verification\":{\"exit_code\":0,\"timed_out\":false,\"output_limited\":false,\"stdout_sha256\":\"546bddd4188b71fa2192d29be32b2db2542be0f54ebe1eeef9981dd65c42848b\",\"stderr_sha256\":\"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\"},\"previous\":\"509c8502d2aea0536470631ae97be1ccb1ef92188e3793783fe8af0abcd3734f\",\"hash\":\"1db88ad868efbbc3f7af80c51025fa70c10a5bd5573a817689e1b8345d4c3a61\"}}"
+  }
+ ],
+ "isError": false
+}

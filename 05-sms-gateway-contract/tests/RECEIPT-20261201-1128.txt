@@ -1,0 +1,49 @@
+# new4.sms/1 test receipt 2026-12-01T11:28:26+03:00 host=WORKSTATION python=Python 3.14.10
+test_approve_requires_tty (tests.test_sms.TestAuth.test_approve_requires_tty) ... ok
+test_bad_token (tests.test_sms.TestAuth.test_bad_token) ... ok
+test_missing_token (tests.test_sms.TestAuth.test_missing_token) ... ok
+test_socket_real_peer_check (tests.test_sms.TestAuth.test_socket_real_peer_check)
+Over the real unix socket the daemon inspects the caller's stdin. This test process has no tty. ... ok
+test_wrong_last4_and_no_yes (tests.test_sms.TestAuth.test_wrong_last4_and_no_yes) ... ok
+test_bad_op_id (tests.test_sms.TestIdempotency.test_bad_op_id) ... ok
+test_changed_text_or_recipient_rejected (tests.test_sms.TestIdempotency.test_changed_text_or_recipient_rejected) ... ok
+test_expiry (tests.test_sms.TestIdempotency.test_expiry) ... ok
+test_id_conflict_and_intent_consumed (tests.test_sms.TestIdempotency.test_id_conflict_and_intent_consumed) ... ok
+test_phone_layer_idempotency (tests.test_sms.TestIdempotency.test_phone_layer_idempotency) ... ok
+test_same_op_twice_replays (tests.test_sms.TestIdempotency.test_same_op_twice_replays) ... ok
+test_disconnect_reconnect_mid_longpoll (tests.test_sms.TestInbound.test_disconnect_reconnect_mid_longpoll) ... ok
+test_duplicate_broadcast_deduped (tests.test_sms.TestInbound.test_duplicate_broadcast_deduped) ... ok
+test_events_follow_stream (tests.test_sms.TestInbound.test_events_follow_stream) ... ok
+test_no_replay_of_old_inbox (tests.test_sms.TestInbound.test_no_replay_of_old_inbox) ... ok
+test_phone_store_reset_no_replay (tests.test_sms.TestInbound.test_phone_store_reset_no_replay) ... ok
+test_seq_gap_flagged (tests.test_sms.TestInbound.test_seq_gap_flagged) ... ok
+test_kill_between_persist_and_send (tests.test_sms.TestLimits.test_kill_between_persist_and_send) ... ok
+test_kill_levels_2_and_3_visible_in_status (tests.test_sms.TestLimits.test_kill_levels_2_and_3_visible_in_status) ... ok
+test_kill_switch_level1 (tests.test_sms.TestLimits.test_kill_switch_level1) ... ok
+test_one_in_flight (tests.test_sms.TestLimits.test_one_in_flight) ... ok
+test_per_recipient_limit (tests.test_sms.TestLimits.test_per_recipient_limit) ... ok
+test_rate_limits (tests.test_sms.TestLimits.test_rate_limits) ... ok
+test_classifier_vectors (tests.test_sms.TestPrivacy.test_classifier_vectors) ... ok
+test_ingest_strips_unknown_fields (tests.test_sms.TestPrivacy.test_ingest_strips_unknown_fields) ... ok
+test_otp_sensitive_and_absent_everywhere (tests.test_sms.TestPrivacy.test_otp_sensitive_and_absent_everywhere) ... ok
+test_gateway_crash_mid_submit_becomes_unknown (tests.test_sms.TestRestart.test_gateway_crash_mid_submit_becomes_unknown) ... ok
+test_gateway_restart_resumes_watch (tests.test_sms.TestRestart.test_gateway_restart_resumes_watch) ... ok
+test_phone_restart_accepted_becomes_unknown (tests.test_sms.TestRestart.test_phone_restart_accepted_becomes_unknown) ... ok
+test_state_persisted_across_restart (tests.test_sms.TestRestart.test_state_persisted_across_restart) ... ok
+test_intent_policy_refusals (tests.test_sms.TestSchema.test_intent_policy_refusals) ... ok
+test_output_schemas (tests.test_sms.TestSchema.test_output_schemas) ... ok
+test_request_schema (tests.test_sms.TestSchema.test_request_schema) ... ok
+test_feed_shape (tests.test_sms.TestStatus.test_feed_shape) ... ok
+test_ready_matrix (tests.test_sms.TestStatus.test_ready_matrix) ... ok
+test_accepted_without_sent_intent_times_out_to_unknown (tests.test_sms.TestUnknown.test_accepted_without_sent_intent_times_out_to_unknown) ... ok
+test_delivery_report_and_failure (tests.test_sms.TestUnknown.test_delivery_report_and_failure) ... ok
+test_drop_after_radio_is_unknown_never_retried (tests.test_sms.TestUnknown.test_drop_after_radio_is_unknown_never_retried) ... ok
+test_drop_before_radio_reconciles_to_not_sent (tests.test_sms.TestUnknown.test_drop_before_radio_reconciles_to_not_sent) ... ok
+test_refusal_is_failed_not_unknown (tests.test_sms.TestUnknown.test_refusal_is_failed_not_unknown) ... ok
+test_timeout_is_unknown (tests.test_sms.TestUnknown.test_timeout_is_unknown) ... ok
+
+----------------------------------------------------------------------
+Ran 41 tests in 45.792s
+
+OK
+java classifier vectors: 15 run, 0 failed

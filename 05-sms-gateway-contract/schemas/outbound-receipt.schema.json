@@ -1,0 +1,179 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "new4.sms/1 outbound receipt view",
+ "type": "object",
+ "required": [
+  "v",
+  "kind",
+  "operation_id",
+  "intent_id",
+  "state",
+  "phase",
+  "recipient_ref",
+  "authorized",
+  "verified",
+  "error"
+ ],
+ "properties": {
+  "v": {
+   "const": "new4.sms/1"
+  },
+  "kind": {
+   "const": "outbound"
+  },
+  "operation_id": {
+   "type": "string",
+   "pattern": "^[a-zA-Z0-9._-]{8,100}$"
+  },
+  "intent_id": {
+   "type": "string",
+   "pattern": "^[a-z2-7]{26}$"
+  },
+  "state": {
+   "enum": [
+    "submitting",
+    "accepted",
+    "sent",
+    "failed",
+    "delivered",
+    "delivery_failed",
+    "unknown"
+   ]
+  },
+  "phase": {
+   "enum": [
+    "intent",
+    "result"
+   ]
+  },
+  "at": {
+   "type": [
+    "string",
+    "null"
+   ],
+   "pattern": "^\\d{4}-\\d\\d-\\d\\dT\\d\\d:\\d\\d:\\d\\d(\\.\\d+)?Z$"
+  },
+  "recipient_ref": {
+   "type": "string",
+   "pattern": "^hmac:[0-9a-f]{32}$"
+  },
+  "recipient_hint": {
+   "type": [
+    "string",
+    "null"
+   ],
+   "pattern": "^\\+\\d\\d\u2022+\\d\\d$"
+  },
+  "text_ref": {
+   "anyOf": [
+    {
+     "type": "string",
+     "pattern": "^hmac:[0-9a-f]{32}$"
+    },
+    {
+     "type": "null"
+    }
+   ]
+  },
+  "segments": {
+   "type": [
+    "integer",
+    "null"
+   ]
+  },
+  "encoding": {
+   "enum": [
+    "gsm7",
+    "ucs2",
+    null
+   ]
+  },
+  "authorized": {
+   "type": "object",
+   "required": [
+    "by",
+    "at",
+    "binding"
+   ],
+   "additionalProperties": false,
+   "properties": {
+    "by": {
+     "enum": [
+      "owner-pin",
+      "owner-tty",
+      null
+     ]
+    },
+    "at": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "pattern": "^\\d{4}-\\d\\d-\\d\\dT\\d\\d:\\d\\d:\\d\\d(\\.\\d+)?Z$"
+    },
+    "binding": {
+     "type": [
+      "string",
+      "null"
+     ]
+    }
+   }
+  },
+  "verified": {
+   "type": "object",
+   "required": [
+    "sent_at",
+    "delivered_at",
+    "source"
+   ],
+   "additionalProperties": false,
+   "properties": {
+    "sent_at": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "pattern": "^\\d{4}-\\d\\d-\\d\\dT\\d\\d:\\d\\d:\\d\\d(\\.\\d+)?Z$"
+    },
+    "delivered_at": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "pattern": "^\\d{4}-\\d\\d-\\d\\dT\\d\\d:\\d\\d:\\d\\d(\\.\\d+)?Z$"
+    },
+    "source": {
+     "type": [
+      "string",
+      "null"
+     ]
+    }
+   }
+  },
+  "error": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "reconciled_to": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "transport": {
+   "type": "object"
+  },
+  "replayed": {
+   "const": true
+  },
+  "outcome_unknown": {
+   "const": true
+  },
+  "fingerprint": {
+   "type": "string"
+  }
+ },
+ "additionalProperties": false
+}

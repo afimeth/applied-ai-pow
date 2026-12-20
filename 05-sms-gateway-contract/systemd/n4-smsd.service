@@ -1,0 +1,28 @@
+# new4.sms/1 gateway (workstation). NOT enabled by default.
+# install:  ln -sf ~/Projects/new4-sms/systemd/n4-smsd.service ~/.config/systemd/user/ && systemctl --user daemon-reload
+# start:    systemctl --user start n4-smsd        (enable only after the owner-approved real tests)
+# kill L2:  systemctl --user stop n4-smsd         (also removes the adb forward)
+[Unit]
+Description=New4 SMS gateway (new4.sms/1, Android-phone n4.sms over adb forward, unix socket only)
+After=default.target
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/python3 -I %h/Projects/new4-sms/gateway/bin/n4-smsd
+ExecStopPost=-/usr/bin/adb -s SERIAL0001 forward --remove tcp:18091
+ExecStopPost=-/usr/bin/adb -s 100.64.0.10:5555 forward --remove tcp:18091
+Restart=on-failure
+RestartSec=5
+# privacy/hardening: no TCP listener of its own; reaches only the loopback adb forward
+UMask=0077
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectSystem=strict
+RuntimeDirectory=new4-sms
+RuntimeDirectoryMode=0700
+ReadWritePaths=%h/.local/state/new4/sms %h/.config/new4/sms %h/.android
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6
+MemoryMax=128M
+
+[Install]
+WantedBy=default.target

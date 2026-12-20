@@ -1,0 +1,72 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "sms.json office feed (mail.json-style envelope, metadata only)",
+ "type": "object",
+ "required": [
+  "v",
+  "source",
+  "generated_at",
+  "reachable",
+  "receive_ready",
+  "items"
+ ],
+ "additionalProperties": false,
+ "properties": {
+  "v": {
+   "const": 1
+  },
+  "source": {
+   "const": "android-phone-sms"
+  },
+  "generated_at": {
+   "type": "number"
+  },
+  "reachable": {
+   "type": "boolean"
+  },
+  "receive_ready": {
+   "type": "boolean"
+  },
+  "items": {
+   "type": "array",
+   "maxItems": 20,
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "id",
+     "seen_at",
+     "when",
+     "kind",
+     "sender_kind",
+     "sensitive"
+    ],
+    "properties": {
+     "id": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{16}$"
+     },
+     "seen_at": {
+      "type": "number"
+     },
+     "when": {
+      "type": "number"
+     },
+     "kind": {
+      "const": "sms"
+     },
+     "sender_kind": {
+      "enum": [
+       "mobile",
+       "alpha",
+       "shortcode"
+      ]
+     },
+     "sensitive": {
+      "type": "boolean"
+     }
+    }
+   }
+  }
+ }
+}

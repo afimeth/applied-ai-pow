@@ -1,0 +1,9 @@
+{
+  "tunnel_id": "tunnel_EXAMPLE",
+  "mcp_url": "http://127.0.0.1:45873/v1/mcp/tunnel_EXAMPLE",
+  "mcp_transport": "tcp",
+  "control_plane_base_url": "http://localhost",
+  "control_plane_transport": "unix",
+  "control_plane_unix_socket": "/tmp/tunnel-client-952108244/control.sock",
+  "backend": "go-in-memory"
+}
